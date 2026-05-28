@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using ExileCore;
-using SharpDX;
-using Color = SharpDX.Color;
+using ExileCore2;
+using ExileCore2.PoEMemory.MemoryObjects;
+using Color = System.Drawing.Color;
 using Vector2 = System.Numerics.Vector2;
 
 namespace AreaGraphs;
@@ -15,7 +15,7 @@ public class AreaGraphs : BaseSettingsPlugin<AreaGraphsSettings>
     {
         _walkableRooms.Clear();
 
-        var data = GameController.IngameState.Data.GetClearedPathfindingData();
+        var data = GameController.IngameState.Data.RawPathfindingData;
         if (data == null || data.Length == 0)
             return;
 
@@ -41,7 +41,7 @@ public class AreaGraphs : BaseSettingsPlugin<AreaGraphsSettings>
         if (!Settings.Enable || !GameController.Game.IngameState.IngameUi.Map.LargeMap.IsVisible)
             return;
 
-        var playerPos = GameController.Player.GridPosNum;
+        var playerPos = GameController.Player.GridPos;
 
         foreach (var room in _walkableRooms)
         {
